@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>MoeGallery</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <header id="toolbar">
+      <button id="open-btn" title="Open folder (Ctrl+O)">📂 Open</button>
+      <input id="path-input" type="text" spellcheck="false" placeholder="Paste a folder path and press Enter, or drop a folder here" />
+      <input id="filter-input" type="search" spellcheck="false" placeholder="Filter (Ctrl+F)" />
+      <label class="size-label" title="Thumbnail size (Ctrl + wheel)">
+        <span>Size</span>
+        <input id="size-slider" type="range" min="64" max="320" step="16" value="160" />
+      </label>
+      <span id="status"></span>
+    </header>
+    <div id="layout">
+      <nav id="sidebar"></nav>
+      <main id="gallery">
+        <div id="empty">
+          <p>Open a folder to see every image inside it and all its subfolders.</p>
+          <p class="hint">Click a thumbnail to view it full size · ←/→ to browse · Esc to close</p>
+        </div>
+      </main>
+    </div>
+    <div id="viewer" hidden>
+      <div id="viewer-stage"><img id="viewer-img" alt="" /></div>
+      <button id="viewer-prev" class="nav" title="Previous (←)">‹</button>
+      <button id="viewer-next" class="nav" title="Next (→)">›</button>
+      <div id="viewer-bar">
+        <span id="viewer-info"></span>
+        <span class="spacer"></span>
+        <button id="viewer-fit" title="Toggle fit / actual size (F or click image)">Fit</button>
+        <button id="viewer-reveal" title="Show in Explorer">Show in folder</button>
+        <button id="viewer-close" title="Close (Esc)">✕</button>
+      </div>
+    </div>
+  </body>
+</html>
